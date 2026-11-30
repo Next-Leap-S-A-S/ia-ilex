@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inteligencia artificial | ILEX Acción Jurídica</title>
+<meta name="description" content="Presentaciones del curso de inmersión en inteligencia artificial para ILEX Acción Jurídica.">
+<style>
+{{FONTS}}
+:root{--ink:#141414;--soft:#5d5f66;--line:rgba(20,20,20,.1);--ext:#00522c;--bg:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.band{background:var(--ext);color:#fff}
+.band div,.wrap{max-width:1000px;margin:0 auto;padding-left:16px;padding-right:16px}
+.band div{display:flex;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px}
+.band img{height:40px;width:auto}
+.band span{border-left:1px solid #ffffff55;padding-left:16px;font-size:14px;line-height:1.3}
+.band b{display:block;font-weight:600}
+header{padding:48px 0 32px}
+.code{font:500 12px 'IBM Plex Mono',monospace;color:var(--ext);letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.08;letter-spacing:-.025em;font-weight:600;margin:12px 0 22px}
+.para{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--soft)}
+.para img{height:40px;width:auto}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.card{border:1px solid var(--line);border-radius:14px;padding:24px;background:rgba(20,20,20,.022);display:flex;flex-direction:column}
+.card h2{font-size:24px;letter-spacing:-.01em;font-weight:600;margin:8px 0 6px}
+.card p{color:var(--soft);margin-bottom:20px;flex:1}
+.btn{display:block;text-align:center;text-decoration:none;border:1px solid var(--ext);border-radius:10px;padding:13px;font-weight:600;font-size:15px;color:var(--ext);background:#fff;margin-top:8px}
+.btn.main{background:var(--ext);color:#fff}
+.btn:focus-visible{outline:3px solid #78b92f;outline-offset:2px}
+.how{margin-top:28px;color:var(--soft);font-size:14px}
+footer{border-top:1px solid var(--line);margin-top:32px;padding-top:20px;padding-bottom:40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--soft)}
+footer span{display:inline-flex;align-items:center;gap:8px}
+footer img{height:21px}
+footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="band"><div><img src="{{EXTERNADO}}" alt="Universidad Externado de Colombia"><span><b>Departamento de Propiedad Intelectual</b>Universidad Externado de Colombia</span></div></div>
+<main class="wrap">
+  <header>
+    <div class="code">Curso de inmersión</div>
+    <h1>Inteligencia artificial</h1>
+    <div class="para">Preparado para<img src="{{ILEX}}" alt="ILEX Acción Jurídica"></div>
+  </header>
+  <div class="grid">
+    <section class="card">
+      <span class="code">Presentación 1</span>
+      <h2>Introducción a la inteligencia artificial</h2>
+      <p>La pregunta de Turing, los tipos de IA, el ejercicio para entender cómo escoge una respuesta y cómo darle instrucciones.</p>
+      <a class="btn main" href="introduccion-ia.html">Abrir la presentación</a>
+      <a class="btn" href="ILEX%201%20-%20Introduccion%20a%20la%20IA.pdf">Descargar PDF</a>
+    </section>
+    <section class="card">
+      <span class="code">Presentación 2</span>
+      <h2>El juez Hércules y la inteligencia artificial</h2>
+      <p>Dworkin, el caso difícil, lo que han decidido las cortes en Colombia y la responsabilidad de quien firma.</p>
+      <a class="btn main" href="juez-hercules.html">Abrir la presentación</a>
+      <a class="btn" href="ILEX%202%20-%20El%20juez%20Hercules%20y%20la%20IA.pdf">Descargar PDF</a>
+    </section>
+  </div>
+  <p class="how">En computador avance con las flechas y use la tecla F para pantalla completa. En el celular gírelo y deslice.</p>
+</main>
+<footer class="wrap"><span>ILEX Acción Jurídica · 2026</span><span>Powered by<img src="{{NEXTLEAP}}" alt=""><b>Next Leap</b></span></footer>
+</body>
+</html>

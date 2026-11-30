@@ -1,0 +1,70 @@
+/* Marca: Universidad Externado de Colombia, Departamento de Propiedad Intelectual */
+:root{--ext:#00522c;--lima:#78b92f;--noche:#062417;--oro:#f2b134;--ilex:#7e1537}
+.label,.tag,.pin,#counter,.foot{font-family:'IBM Plex Mono',monospace}
+.label{color:var(--ext);background:none}
+.stat b{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ext)}
+.foot{position:absolute;left:130px;right:130px;bottom:30px;display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--i55);z-index:3!important}
+.slide>.foot{position:absolute;z-index:3}
+.foot img{height:30px;width:auto}
+#counter{display:none}
+
+.cover .meta{align-items:start;gap:80px}
+.cover .ilex{height:52px;width:auto;display:block;margin-top:2px}
+.slide>.band{position:absolute;left:0;top:0;right:0;height:92px;background:var(--ext);display:flex;align-items:center;gap:26px;padding:0 130px;color:#fff;z-index:2}
+.band img{height:52px}
+.band span{border-left:1px solid #ffffff55;padding-left:26px;font-size:18px;line-height:1.35}
+.band span b{display:block;font-weight:600}
+.slide>.power{position:absolute;right:130px;bottom:30px;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--i55);z-index:2}
+.power img{height:24px}.power b{color:var(--ink);font-weight:600}
+
+.slide.green{background:linear-gradient(135deg,#003a1f,#00522c 52%,#4d8f2a);color:#fff}
+.green .tag,.green.sec p,.green .foot{color:#ffffffd0}
+.green .num{color:rgba(255,255,255,.08);font-size:420px;right:40px;bottom:-60px}
+.green.sec h2{max-width:900px}
+
+.slide.game{background:var(--noche);color:#fff;align-items:center;text-align:center}
+.game h2{font-size:68px;font-weight:600;text-transform:uppercase;letter-spacing:-.01em;line-height:1.22;max-width:1340px}
+.game p{font-size:29px;font-weight:300;color:#ffffffcc;margin-top:36px}
+.game .foot{color:#ffffff99;text-align:left}
+.table{display:grid;gap:14px;font-size:46px;font-weight:600;text-transform:uppercase}
+.table div{display:grid;grid-template-columns:330px 90px 360px;text-align:left;align-items:center}
+.table span{text-align:right}.table i{font-style:normal;text-align:center;font-weight:400}
+.table b{color:var(--oro);font-weight:600}
+.game.igu{flex-direction:row;justify-content:space-between;text-align:left;padding:80px 100px 80px 130px}
+.game.igu h2{font-size:64px}
+.slide>.iguana{width:790px;height:auto}
+
+.slide>.turing{position:absolute;right:110px;top:90px;width:560px;height:727px;z-index:0}
+.turing img{width:100%;height:100%;object-fit:cover;-webkit-mask-image:radial-gradient(ellipse 60% 62% at 50% 46%,#000 66%,transparent 100%);mask-image:radial-gradient(ellipse 60% 62% at 50% 46%,#000 66%,transparent 100%)}
+.slide.tur>.body{max-width:700px}
+.year{font-size:150px;font-weight:600;line-height:1;letter-spacing:-.045em;color:var(--ext);margin-bottom:18px}
+
+.tree{margin-top:48px;width:100%}
+.root{margin:0 auto;width:max-content;background:var(--ext);color:#fff;border-radius:999px;padding:14px 34px;font-size:24px;font-weight:600}
+.branches{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:62px;position:relative}
+.branches::before{content:"";position:absolute;left:8.33%;right:8.33%;top:-31px;border-top:2px solid #00522c55}
+.branches::after{content:"";position:absolute;left:50%;top:-62px;height:31px;border-left:2px solid #00522c55}
+.br{position:relative}
+.br::before{content:"";position:absolute;left:50%;top:-31px;height:31px;border-left:2px solid #00522c55}
+.br h4{background:var(--ext);color:#fff;border-radius:10px;min-height:76px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:19px;font-weight:600;padding:8px}
+.br:nth-child(even) h4{background:#2f6f24}
+.br p{border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:10px;font-size:17px;font-weight:300;line-height:1.45;color:var(--i75);min-height:96px}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.split h2 em{font-style:normal}
+em.rol{color:#00522c}em.ctx{color:#3f7f1f}em.ins{color:var(--ilex)}
+.prompt{border:1px solid var(--line);border-radius:16px;padding:30px;box-shadow:0 24px 60px rgba(0,40,20,.08)}
+.p{border-left:4px solid;padding:16px 22px;margin-top:14px;font-size:20px;line-height:1.55;background:#f5f8f3;border-radius:0 10px 10px 0}
+.p b{display:block;font:500 13px 'IBM Plex Mono',monospace;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px}
+.p.rol{border-color:#00522c}.p.ctx{border-color:#78b92f}.p.ins{border-color:var(--ilex)}
+.p.off{opacity:.45}
+.card.no{border-color:#7e153755;background:#7e15370a}.card.no .tag{color:var(--ilex)}
+
+/* Piezas fijas: ganan a la regla general de deck.css */
+#stage .slide>.foot,#stage .slide>.band,#stage .slide>.power,#stage .slide>.turing{position:absolute;max-width:none}
+#stage .slide>.foot,#stage .slide>.band,#stage .slide>.power{z-index:3}
+#stage .slide>.turing{z-index:0}
+.slide:has(>.bg) .foot span{display:none}
+@media print{.year{color:#00522c}}
+
+.slide.cover.glow{background:radial-gradient(circle at 88% 30%,rgba(120,185,47,.20),transparent 46%),radial-gradient(circle at 72% 92%,rgba(0,82,44,.14),transparent 42%),#fff}

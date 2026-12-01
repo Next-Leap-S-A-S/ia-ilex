@@ -79,7 +79,7 @@ for fuente, destino, titulo in DECKS:
 # Portada que enlaza las dos presentaciones
 hub = (SRC / "hub.html").read_text(encoding="utf-8")
 for marca, valor in [("FONTS", fonts), ("EXTERNADO", blanco), ("ILEX", uri(A / "logo_ilex.svg")),
-                     ("NEXTLEAP", uri(A / "nextleap-mark.png"))]:
+                     ("NEXTLEAP", uri(A / "nextleap-mark.png")), ("QR", uri(A / "qr-portada.png"))]:
     hub = hub.replace("{{%s}}" % marca, valor)
 (SRC.parent / "index.html").write_text(hub, encoding="utf-8")
 print(SRC.parent / "index.html")

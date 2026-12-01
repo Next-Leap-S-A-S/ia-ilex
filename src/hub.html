@@ -16,7 +16,12 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 'Inter',system-ui,sans
 .band img{height:40px;width:auto}
 .band span{border-left:1px solid #ffffff55;padding-left:16px;font-size:14px;line-height:1.3}
 .band b{display:block;font-weight:600}
-header{padding:48px 0 32px}
+header{padding:48px 0 32px;display:flex;justify-content:space-between;align-items:flex-start;gap:32px;flex-wrap:wrap}
+.qr{border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;background:#fff;text-align:center;width:208px;flex:none}
+.qr img{display:block;width:168px;height:168px;margin:0 auto 8px}
+.qr b{display:block;font-size:13px;font-weight:600}
+.qr span{display:block;font-size:10.5px;color:var(--soft);word-break:normal;line-height:1.35;margin-top:2px}
+@media(max-width:640px){.qr{width:100%;display:flex;align-items:center;gap:14px;text-align:left}.qr img{margin:0;width:112px;height:112px;flex:none}}
 .code{font:500 12px 'IBM Plex Mono',monospace;color:var(--ext);letter-spacing:.14em;text-transform:uppercase}
 h1{font-size:clamp(30px,6vw,52px);line-height:1.08;letter-spacing:-.025em;font-weight:600;margin:12px 0 22px}
 .para{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--soft)}
@@ -40,9 +45,12 @@ footer.wrap{margin-top:32px}
 <div class="band"><div><img src="{{EXTERNADO}}" alt="Universidad Externado de Colombia"><span><b>Departamento de Propiedad Intelectual</b>Universidad Externado de Colombia</span></div></div>
 <main class="wrap">
   <header>
-    <div class="code">Curso de inmersión</div>
-    <h1>Inteligencia artificial</h1>
-    <div class="para">Preparado para<img src="{{ILEX}}" alt="ILEX Acción Jurídica"></div>
+    <div>
+      <div class="code">Curso de inmersión</div>
+      <h1>Inteligencia artificial</h1>
+      <div class="para">Preparado para<img src="{{ILEX}}" alt="ILEX Acción Jurídica"></div>
+    </div>
+    <div class="qr"><img src="{{QR}}" alt="Código QR que abre esta página"><div><b>Escanee y abra el curso</b><span>next-leap-s-a-s.github.io/ia-ilex</span></div></div>
   </header>
   <div class="grid">
     <section class="card">

@@ -17,7 +17,7 @@
   <div class="cols c3">
     <div class="card"><div class="tag">01</div><h3>Qué es la IA</h3><p>La pregunta de Turing, las ramas y lo que hace una IA generativa.</p></div>
     <div class="card"><div class="tag">02</div><h3>Un ejercicio</h3><p>Siete pasos para ver cómo escoge una respuesta.</p></div>
-    <div class="card"><div class="tag">03</div><h3>Cómo pedirle</h3><p>Rol, contexto e instrucción. Datos que no se entregan.</p></div>
+    <div class="card"><div class="tag">03</div><h3>Cómo pedirle</h3><p>Rol, contexto e instrucción. Reglas de escritura y datos que no se entregan.</p></div>
   </div>
 </section>
 
@@ -223,6 +223,55 @@
     <div class="card"><div class="tag">Máximo de tokens</div><h3>Qué tan larga es la respuesta</h3><p>Un token es una palabra corta o un pedazo de palabra. Si el límite es bajo, el texto se corta.</p></div>
   </div>
   <p class="key">En la mayoría de las aplicaciones de chat estos controles no se ven. Se ajustan al conectar el modelo por programación.</p>
+</section>
+
+<section class="slide green sec">
+  <div class="num">E</div>
+  <div class="tag">/04 El estilo</div>
+  <h2>Reglas de<br>escritura.</h2>
+  <p>Una IA escribe con el promedio de lo que se ha escrito. Estas reglas le piden otra cosa.</p>
+</section>
+
+<section class="slide">
+  <div class="label">Reglas de escritura · 1 a 4</div>
+  <h2>Cuatro reglas para que el texto avance.</h2>
+  <div class="cols c2">
+    <div class="card"><div class="tag">01</div><h3>No usar guiones para estructurar ideas.</h3><p>Los guiones generan una cadencia artificial. Funciona mejor el flujo natural de la frase y la puntuación clásica del español: comas, puntos y paréntesis.</p></div>
+    <div class="card"><div class="tag">02</div><h3>No usar el «no solo esto sino también aquello».</h3><p>Es una estructura predecible, muy usada por modelos de lenguaje y por la escritura corporativa. Suena mecánica.</p></div>
+    <div class="card"><div class="tag">03</div><h3>Evitar las frases de manual corporativo.</h3><p>«En el mundo actual», «en la era digital», «cada vez más», «hoy más que nunca». Diluyen la precisión.</p></div>
+    <div class="card"><div class="tag">04</div><h3>Una frase, una afirmación.</h3><p>La idea debe avanzar. Si necesita respiración, se separa en otra frase.</p></div>
+  </div>
+  <p class="src">Reglas de escritura Miguel.</p>
+</section>
+
+<section class="slide">
+  <div class="label">Reglas de escritura · 5 a 8</div>
+  <h2>Cuatro reglas de ritmo y de dirección.</h2>
+  <div class="cols c2">
+    <div class="card"><div class="tag">05</div><h3>Usar el punto como herramienta de ritmo.</h3><p>El punto corta, ordena y da fuerza. Son mejores dos frases limpias que una oración larga que intenta explicarlo todo.</p></div>
+    <div class="card"><div class="tag">06</div><h3>Evitar el punto y coma.</h3><p>Casi nunca es necesario. Si aparece, probablemente la frase se puede dividir.</p></div>
+    <div class="card"><div class="tag">07</div><h3>Evitar los conectores excesivos.</h3><p>«Por lo tanto», «sin embargo», «de igual forma», «en ese sentido». Muchas veces el texto funciona mejor sin ellos.</p></div>
+    <div class="card"><div class="tag">08</div><h3>Primero la idea, después la explicación.</h3><p>La afirmación directa va al comienzo. La explicación llega solo si hace falta.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="label">Reglas de escritura · 9 a 11</div>
+  <h2>Tres reglas de oído y de criterio.</h2>
+  <div class="cols c3">
+    <div class="card"><div class="tag">09</div><h3>Cuidar el español como sistema.</h3><p>La sintaxis del español tiene ritmo propio. No debe imitar la lógica de traducción del inglés ni la cadencia estadística de los modelos de lenguaje.</p></div>
+    <div class="card"><div class="tag">10</div><h3>Mantener una ligera acidez intelectual.</h3><p>El texto puede cuestionar, incomodar o señalar un problema. Sin agresividad gratuita, pero sin neutralidad artificial.</p></div>
+    <div class="card"><div class="tag">11</div><h3>Evitar el exceso de énfasis tipográfico.</h3><p>Sin abusar de mayúsculas, emojis o signos de exclamación. El peso debe estar en la idea.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="label">Reglas de escritura · Cómo usarlas</div>
+  <div class="split"><div>
+    <h2>Se pegan en la instrucción.</h2>
+    <p class="body">Las reglas funcionan como cualquier otra parte del prompt. Se dicen al final de la instrucción, junto con lo que la IA no debe hacer.</p>
+    <p class="src">Y después se revisa el resultado contra la lista. La IA tiende a volver a sus hábitos.</p>
+  </div><div class="prompt"><div class="tag">Fin de la instrucción</div><div class="p ins"><b>Estilo</b>Escribe en español de Colombia. No uses guiones para estructurar ideas, ni «no solo… sino también», ni frases de manual corporativo, ni punto y coma. Una frase, una afirmación. Afirma primero y explica después. Sin emojis ni signos de exclamación.</div></div></div>
 </section>
 
 <!-- 27 -->

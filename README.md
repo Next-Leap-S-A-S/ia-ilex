@@ -3,6 +3,8 @@
 Curso de inmersión en IA para el equipo de ILEX. Páginas autocontenidas, sin dependencias.
 
 - `introduccion-ia.html` y `juez-hercules.html`: las dos presentaciones (con su PDF).
+- `gemini-workspace.html` (presentación 4, 3 horas sobre Gemini y Workspace Studio, con PDF) y `taller-flujos.html` (página del taller de flujos, fuente `src/flujos.html`).
+- `reglas-escritura.html`: las reglas de escritura como presentación aparte (con su PDF).
 - `prompts.html`: biblioteca de 100 prompts RCI por línea de trabajo, con laboratorio y ejercicio.
 - `agentes.html`: ocho agentes en formato receta y una pestaña para mapear tareas propias.
 - `index.html`: portada que enlaza todo, incluido el generador con IA (proyecto aparte, `generador-ilex`).

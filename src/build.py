@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ensambla las dos presentaciones (un archivo cada una, funcionan sin conexion) a partir de src/.
+"""Ensambla las presentaciones (un archivo cada una, funcionan sin conexion) a partir de src/.
 
 Uso:  python3 src/build.py
 """
@@ -29,7 +29,9 @@ band = ('<div class="band"><img src="%s" alt="Universidad Externado de Colombia"
 power = '<div class="power">Powered by<img src="%s" alt=""><b>Next Leap</b></div>' % uri(A / "nextleap-mark.png")
 
 DECKS = [("intro.html", "introduccion-ia.html", "Introducción a la inteligencia artificial | ILEX"),
-         ("hercules.html", "juez-hercules.html", "El juez Hércules y la inteligencia artificial | ILEX")]
+         ("hercules.html", "juez-hercules.html", "El juez Hércules y la inteligencia artificial | ILEX"),
+         ("reglas.html", "reglas-escritura.html", "Reglas de escritura | ILEX"),
+         ("gemini.html", "gemini-workspace.html", "Gemini en el trabajo diario de ILEX | ILEX")]
 
 for fuente, destino, titulo in DECKS:
     slides = (SRC / fuente).read_text(encoding="utf-8")
@@ -76,7 +78,15 @@ for fuente, destino, titulo in DECKS:
     out.write_text(html, encoding="utf-8")
     print(out, next(numero) - 1, "laminas", out.stat().st_size // 1024, "KB")
 
-# Portada que enlaza las dos presentaciones
+# Taller de flujos (pagina interactiva)
+taller = (SRC / "flujos.html").read_text(encoding="utf-8")
+for marca, valor in [("FONTS", fonts), ("EXTERNADO", blanco), ("ILEX", uri(A / "logo_ilex.svg")),
+                     ("NEXTLEAP", uri(A / "nextleap-mark.png"))]:
+    taller = taller.replace("{{%s}}" % marca, valor)
+(SRC.parent / "taller-flujos.html").write_text(taller, encoding="utf-8")
+print(SRC.parent / "taller-flujos.html")
+
+# Portada que enlaza las presentaciones
 hub = (SRC / "hub.html").read_text(encoding="utf-8")
 for marca, valor in [("FONTS", fonts), ("EXTERNADO", blanco), ("ILEX", uri(A / "logo_ilex.svg")),
                      ("NEXTLEAP", uri(A / "nextleap-mark.png")), ("QR", uri(A / "qr-portada.png"))]:

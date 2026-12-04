@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taller de flujos | ILEX Acción Jurídica</title>
+<meta name="description" content="Taller para diseñar un flujo automático con Gemini y Google Workspace Studio.">
+<style>
+{{FONTS}}
+:root{--ink:#141414;--soft:#5d5f66;--line:rgba(20,20,20,.1);--ext:#00522c;--bg:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.band{background:var(--ext);color:#fff}
+.band div,.wrap{max-width:1000px;margin:0 auto;padding-left:16px;padding-right:16px}
+.band div{display:flex;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px}
+.band img{height:40px;width:auto}
+.band span{border-left:1px solid #ffffff55;padding-left:16px;font-size:14px;line-height:1.3}
+.band b{display:block;font-weight:600}
+header{padding:48px 0 32px;display:flex;justify-content:space-between;align-items:flex-start;gap:32px;flex-wrap:wrap}
+.qr{border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;background:#fff;text-align:center;width:208px;flex:none}
+.qr img{display:block;width:168px;height:168px;margin:0 auto 8px}
+.qr b{display:block;font-size:13px;font-weight:600}
+.qr span{display:block;font-size:10.5px;color:var(--soft);word-break:normal;line-height:1.35;margin-top:2px}
+@media(max-width:640px){.qr{width:100%;display:flex;align-items:center;gap:14px;text-align:left}.qr img{margin:0;width:112px;height:112px;flex:none}}
+.code{font:500 12px 'IBM Plex Mono',monospace;color:var(--ext);letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.08;letter-spacing:-.025em;font-weight:600;margin:12px 0 22px}
+.para{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--soft)}
+.para img{height:40px;width:auto}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.card{border:1px solid var(--line);border-radius:14px;padding:24px;background:rgba(20,20,20,.022);display:flex;flex-direction:column}
+.card h2{font-size:24px;letter-spacing:-.01em;font-weight:600;margin:8px 0 6px}
+.card p{color:var(--soft);margin-bottom:20px;flex:1}
+.btn{display:block;text-align:center;text-decoration:none;border:1px solid var(--ext);border-radius:10px;padding:13px;font-weight:600;font-size:15px;color:var(--ext);background:#fff;margin-top:8px}
+.btn.main{background:var(--ext);color:#fff}
+.btn:focus-visible{outline:3px solid #78b92f;outline-offset:2px}
+.how{margin-top:28px;color:var(--soft);font-size:14px}
+footer{border-top:1px solid var(--line);margin-top:32px;padding-top:20px;padding-bottom:40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--soft)}
+footer span{display:inline-flex;align-items:center;gap:8px}
+footer img{height:21px}
+footer b{color:var(--ink)}
+footer.wrap{margin-top:32px}
+
+h1{font-size:clamp(28px,5vw,44px)}
+.sub{color:var(--soft);max-width:680px}
+.form{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin:28px 0}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+select,input,textarea{width:100%;font:inherit;font-size:15px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:86px;resize:vertical}
+.full{grid-column:1/-1}
+select:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #78b92f;outline-offset:2px}
+button.btn{width:100%;cursor:pointer;font:inherit;font-weight:600;font-size:15px}
+.hint{font-size:13px;color:var(--soft);margin-top:4px}
+.out{display:none;margin-top:8px}
+.out.on{display:block}
+.blk{border:1px solid var(--line);border-radius:14px;margin-bottom:16px;overflow:hidden}
+.blk header{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(20,20,20,.03);border-bottom:1px solid var(--line)}
+.blk h3{font-size:16px;font-weight:600;line-height:1.3}
+.blk .n{font:500 11px 'IBM Plex Mono',monospace;color:var(--ext);letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:2px}
+.blk pre{white-space:pre-wrap;word-wrap:break-word;font:14px/1.6 'Inter',system-ui,sans-serif;padding:16px 18px}
+.cp{flex:none;border:1px solid var(--ext);background:#fff;color:var(--ext);border-radius:8px;padding:8px 14px;font:600 13px 'Inter',sans-serif;cursor:pointer}
+.cp.ok{background:var(--ext);color:#fff}
+.priv{margin-top:20px;font-size:13px;color:var(--soft);border-left:3px solid var(--ext);padding-left:12px}
+.steps{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin:22px 0 6px}
+.steps div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--soft)}
+.steps b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.steps i{font:500 11px 'IBM Plex Mono',monospace;color:var(--ext);font-style:normal;letter-spacing:.12em}
+</style>
+</head>
+<body>
+<div class="band"><div><img src="{{EXTERNADO}}" alt="Universidad Externado de Colombia"><span><b>Departamento de Propiedad Intelectual</b>Universidad Externado de Colombia</span></div></div>
+<main class="wrap">
+  <header style="display:block">
+    <div class="code">Taller · Bloque 3</div>
+    <h1>Taller de flujos</h1>
+    <p class="sub">Escoja una tarea que repite, llene el formulario y la página le entrega cuatro piezas: la frase para Workspace Studio, las instrucciones del paso de IA, una conversación guiada con Gemini y la ficha del flujo.</p>
+    <div class="steps">
+      <div><i>01</i><b>Llene el formulario</b>Tarea, disparador y resultado.</div>
+      <div><i>02</i><b>Pegue la frase</b>En Workspace Studio, en «Nuevo flujo».</div>
+      <div><i>03</i><b>Ajuste con Gemini</b>Pegue el prompt en la aplicación de Gemini y responda sus preguntas.</div>
+      <div><i>04</i><b>Pruebe</b>Con un correo de ensayo y la lista de prueba.</div>
+    </div>
+  </header>
+
+  <form id="f" class="form" onsubmit="return false">
+    <div><label for="area">Su línea de trabajo</label>
+      <select id="area">
+        <option>Litigio estratégico</option><option>Justicia y reparación</option><option>Territorio y comunidades</option>
+        <option>Derechos económicos, sociales y culturales</option><option>Datos e investigación</option><option>Comunicación</option><option>Gestión interna</option>
+      </select></div>
+    <div><label for="tarea">La tarea que quiere automatizar</label>
+      <select id="tarea"></select></div>
+    <div class="full"><label for="det">Qué la hace especial en su trabajo <span style="font-weight:400;color:var(--soft)">(opcional)</span></label>
+      <textarea id="det" placeholder="Por ejemplo: llegan casi siempre de juzgados administrativos y vienen con un PDF adjunto."></textarea></div>
+    <div><label for="trig">Qué lo inicia</label>
+      <select id="trig">
+        <option value="correo">Llega un correo</option>
+        <option value="reunion">Se acerca una reunión del calendario</option>
+        <option value="horario">Un horario fijo</option>
+        <option value="hoja">Cambia una hoja de cálculo</option>
+        <option value="drive">Se sube un archivo a Drive</option>
+      </select></div>
+    <div><label for="cuando">Detalle del disparador</label>
+      <input id="cuando" placeholder="Asunto, remitente, hora o carpeta">
+      <div class="hint">Ejemplo: asunto con «Notificación», o todos los viernes a las 8:00.</div></div>
+    <div><label for="sal">Dónde queda el resultado</label>
+      <select id="sal">
+        <option value="hoja">Una fila en una hoja de cálculo</option>
+        <option value="borrador">Un borrador de correo</option>
+        <option value="chat">Un mensaje en Chat</option>
+        <option value="evento">Un evento en el calendario</option>
+        <option value="drive">Un documento en Drive</option>
+      </select></div>
+    <div><label for="resp">Quién es responsable del flujo</label>
+      <input id="resp" placeholder="Su nombre">
+      <div class="hint">No sale de su navegador.</div></div>
+    <div class="full"><button class="btn main" id="go" type="button">Generar mi flujo</button></div>
+  </form>
+
+  <div id="out" class="out" aria-live="polite">
+    <div class="blk"><header><div><span class="n">Pieza 1</span><h3>Frase para Workspace Studio</h3></div><button class="cp" data-t="o1">Copiar</button></header><pre id="o1"></pre></div>
+    <div class="blk"><header><div><span class="n">Pieza 2</span><h3>Instrucciones del paso de IA</h3></div><button class="cp" data-t="o2">Copiar</button></header><pre id="o2"></pre></div>
+    <div class="blk"><header><div><span class="n">Pieza 3</span><h3>Prompt para afinar el flujo con Gemini</h3></div><button class="cp" data-t="o3">Copiar</button></header><pre id="o3"></pre></div>
+    <div class="blk"><header><div><span class="n">Pieza 4</span><h3>Ficha del flujo y lista de prueba</h3></div><button class="cp" data-t="o4">Copiar</button></header><pre id="o4"></pre></div>
+  </div>
+
+  <p class="priv">Esta página funciona en su navegador. No envía nada a ningún servidor ni guarda lo que usted escribe. No incluya nombres de personas atendidas, radicados ni relatos de víctimas.</p>
+</main>
+<footer class="wrap"><span>ILEX Acción Jurídica · 2026</span><span>Powered by<img src="{{NEXTLEAP}}" alt=""><b>Next Leap</b></span></footer>
+<script>
+var T={
+ agenda:{n:"Agenda de la mañana",d:"cada día laboral a las 7:00",tr:"horario",s:"borrador",
+  ia:"Resume en una lista breve las reuniones del día, con hora, tema y qué conviene tener a la mano. Señala los correos pendientes de responder que se relacionan con cada reunión."},
+ terminos:{n:"Vigía de términos",d:"un correo de un juzgado o una entidad con un plazo",tr:"correo",s:"evento",
+  ia:"Extrae del correo el despacho o la entidad, el asunto, la fecha límite y la acción que se exige. Si la fecha no aparece de forma explícita, escribe [FALTA] y no la calcules."},
+ adjuntos:{n:"Adjuntos a Drive",d:"un correo con adjuntos sobre un mismo asunto",tr:"correo",s:"hoja",
+  ia:"Describe cada adjunto en una línea: tipo de documento, tema y fecha si aparece. Propón un nombre de archivo con el formato AAAA-MM-DD tema remitente."},
+ prensa:{n:"Resumen semanal de prensa",d:"cada viernes a las 8:00",tr:"horario",s:"borrador",
+  ia:"Con las noticias de la semana sobre los temas indicados, redacta un boletín de una página: tres titulares, un párrafo por cada uno y el enlace de la fuente. No agregues datos que no estén en las noticias."},
+ reunion:{n:"Ficha antes de la reunión",d:"dos horas antes de una reunión",tr:"reunion",s:"borrador",
+  ia:"Prepara una ficha con los correos y documentos recientes sobre el tema de la reunión, los compromisos pendientes y tres preguntas para abrir. Indica de qué correo o documento sale cada dato."},
+ celdas:{n:"Aviso de celdas vacías",d:"cuando se edita una hoja de seguimiento",tr:"hoja",s:"chat",
+  ia:"Revisa las filas nuevas o cambiadas. Lista qué campos obligatorios quedaron vacíos y en qué fila. No corrijas nada ni completes datos."},
+ compromisos:{n:"Seguimiento de compromisos",d:"cada lunes a las 8:00",tr:"horario",s:"chat",
+  ia:"A partir de la hoja de compromisos, lista los que vencen esta semana y los vencidos, con responsable y fecha. Ordénalos por fecha."},
+ solicitud:{n:"Borrador de respuesta a una solicitud de información",d:"un correo con una solicitud de información",tr:"correo",s:"borrador",
+  ia:"Resume qué se solicita y redacta un borrador de respuesta cortés y breve que confirme la recepción y proponga un plazo. No ofrezcas información que no esté en el correo."},
+ convocatoria:{n:"Registro de convocatorias",d:"un correo sobre una convocatoria, beca o evento",tr:"correo",s:"hoja",
+  ia:"Extrae el nombre, la entidad que convoca, el cierre, los requisitos principales y el enlace. Si un dato no aparece, escribe [FALTA]."},
+ otra:{n:"Otra tarea",d:"",tr:"",s:"",ia:"Realiza la tarea descrita con los datos que llegan al flujo. Si falta un dato, escribe [FALTA]."}
+};
+var TR={correo:"llegue un correo",reunion:"se acerque una reunión",horario:"se cumpla el horario",hoja:"cambie una hoja de cálculo",drive:"se suba un archivo a Drive"};
+var SAL={hoja:"agrégalo como una fila en una hoja de cálculo",borrador:"déjalo como borrador de correo, sin enviarlo",chat:"envíalo como mensaje en Chat",evento:"créalo como evento en el calendario",drive:"guárdalo como documento en Drive"};
+var SALN={hoja:"Fila en una hoja",borrador:"Borrador de correo",chat:"Mensaje en Chat",evento:"Evento en el calendario",drive:"Documento en Drive"};
+var TRN={correo:"Llega un correo",reunion:"Se acerca una reunión",horario:"Horario fijo",hoja:"Cambia una hoja",drive:"Se sube un archivo a Drive"};
+var sel=document.getElementById("tarea");
+Object.keys(T).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=T[k].n;sel.appendChild(o)});
+function v(id){return document.getElementById(id).value.trim()}
+sel.addEventListener("change",function(){var t=T[sel.value];if(t.tr)document.getElementById("trig").value=t.tr;if(t.s)document.getElementById("sal").value=t.s});
+document.getElementById("go").addEventListener("click",function(){
+  var t=T[v("tarea")],area=v("area"),det=v("det"),trig=v("trig"),cuando=v("cuando"),sal=v("sal"),resp=v("resp")||"[FALTA responsable]";
+  var disp=(cuando?cuando:(t.d||"el evento que usted defina"));
+  var n1=(trig=="horario")?"Cada vez que "+TR[trig]+" ("+disp+")":"Cuando "+TR[trig]+" ("+disp+")";
+  var tarea=t.n+(det?". "+det:"");
+  var ia=t.ia;
+  var o1=n1+", usa Gemini para lo siguiente: "+ia.charAt(0).toLowerCase()+ia.slice(1)+" Luego "+SAL[sal]+". No envíes nada a terceros.";
+  var o2="Rol\nEres asistente de apoyo del área de "+area+" en una organización colombiana de derechos de población afrodescendiente.\n\nContexto\nTrabajas dentro de un flujo automático sobre esta tarea: "+tarea+". Recibes el contenido que dispara el flujo y nada más. Usa solo ese contenido como fuente.\n\nInstrucción\n"+ia+"\nSi falta un dato, escribe [FALTA]. No inventes fechas, cifras ni citas. Español de Colombia, sin guiones para estructurar ideas, sin punto y coma, sin emojis. Lo que produzcas lo revisa una persona antes de usarse.";
+  var o3="Eres consultor de automatización con Google Workspace Studio. Voy a diseñar un flujo para una organización de derechos humanos.\n\nTarea: "+tarea+"\nLínea de trabajo: "+area+"\nDisparador: "+TRN[trig]+(disp?" ("+disp+")":"")+"\nResultado: "+SALN[sal]+"\n\nHazme una pregunta a la vez, hasta cinco, sobre lo que falta para que el flujo funcione: qué filtros necesita, qué datos llegan, qué puede salir mal y qué debe revisar una persona. Después entrégame: 1) la frase final para pegar en Workspace Studio, 2) los pasos del flujo en lista, 3) los tres casos de prueba que debo ensayar. No uses datos reales de personas atendidas. Español de Colombia, directo, sin guiones ni punto y coma.";
+  var o4="FICHA DEL FLUJO\nNombre: "+t.n+"\nResponsable: "+resp+"\nLínea de trabajo: "+area+"\nDisparador: "+TRN[trig]+(disp?" ("+disp+")":"")+"\nPaso de IA: "+ia+"\nResultado: "+SALN[sal]+"\nRevisión humana: una persona revisa el resultado antes de usarlo. El flujo no envía nada a terceros.\nDatos que no entran: nombres de personas atendidas, radicados, relatos de víctimas, información de salud.\nFecha de revisión del flujo: [FALTA]\n\nLISTA DE PRUEBA\n1. Envíe un correo o cree un evento de ensayo con datos ficticios y compruebe que el flujo se dispara.\n2. Pruebe un caso al que le falte un dato. El resultado debe decir [FALTA].\n3. Pruebe un caso que no debería activar el flujo. No debe pasar nada.\n4. Compruebe que nada se envió a una persona externa.\n5. Anote qué ajustó y en qué fecha.";
+  ["o1","o2","o3","o4"].forEach(function(id,i){document.getElementById(id).textContent=[o1,o2,o3,o4][i].replace(/\\n/g,"\n")});
+  var out=document.getElementById("out");out.classList.add("on");out.scrollIntoView({behavior:"smooth",block:"start"});
+});
+document.querySelectorAll(".cp").forEach(function(b){b.addEventListener("click",function(){
+  var txt=document.getElementById(b.dataset.t).textContent;
+  var ok=function(){b.textContent="Copiado";b.classList.add("ok");setTimeout(function(){b.textContent="Copiar";b.classList.remove("ok")},1600)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,function(){})}
+  else{var a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}document.body.removeChild(a)}
+})});
+</script>
+</body>
+</html>

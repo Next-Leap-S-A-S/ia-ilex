@@ -8,7 +8,9 @@ import os, pathlib, shutil, signal, subprocess, tempfile, time
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 PDFS = [("introduccion-ia.html", "ILEX 1 - Introduccion a la IA.pdf"),
-        ("juez-hercules.html", "ILEX 2 - El juez Hercules y la IA.pdf")]
+        ("juez-hercules.html", "ILEX 2 - El juez Hercules y la IA.pdf"),
+        ("reglas-escritura.html", "ILEX 3 - Reglas de escritura.pdf"),
+        ("gemini-workspace.html", "ILEX 4 - Gemini en el trabajo diario.pdf")]
 
 for html, name in PDFS:
     out = ROOT / name

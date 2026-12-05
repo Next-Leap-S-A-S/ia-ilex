@@ -2,6 +2,7 @@
 
 Curso de inmersión en IA para el equipo de ILEX. Páginas autocontenidas, sin dependencias.
 
+- `toolkit-presentacion.html` y `guia-participante.html`: sesión Toolkit de IA del 5 de diciembre de 2026. Se entregaron armadas, sin fuente en `src/`.
 - `introduccion-ia.html` y `juez-hercules.html`: las dos presentaciones (con su PDF).
 - `gemini-workspace.html` (presentación 4, 3 horas sobre Gemini y Workspace Studio, con PDF) y `taller-flujos.html` (página del taller de flujos, fuente `src/flujos.html`).
 - `reglas-escritura.html`: las reglas de escritura como presentación aparte (con su PDF).
